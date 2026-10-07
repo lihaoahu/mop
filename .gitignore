@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Console output from a run, and ad-hoc scratch
+*.log
+*_rerun.txt
+*_out.txt
+*.backup.json
+
+.pytest_cache/
+.ruff_cache/
+
+# Minted figure PDFs/PNGs: regenerable by experiments/figures/
+experiments/figures/out/
