@@ -13,7 +13,8 @@ import numpy as np
 from scipy.special import gammaln
 
 from mop import criteria as _criteria
-from mop.initialization import kridge
+from .params import CRUDE
+from .selection import ordering_initial_values, select_counts
 
 EPS = 1e-300
 PHI_FLOOR = 1e-10
@@ -125,14 +126,20 @@ def fit_gaussian_mixture(X, y, K, phi_mode="free", lambda_u=1e-6, lambda_pi=1.0,
         lambda_sigma, s2 = float(lambda_sigma), float(s2)
 
     if u_init is None:
-        u0, _, _ = kridge(X, y, K)
-        u = np.atleast_2d(np.asarray(u0, dtype=float)).copy()
+        # default start is the paper's: one component per strict ordering
+        phi_start = 1.0 if phi_mode == "one" or s2 is None else float(s2)
+        u0, _, _ = ordering_initial_values(A1 + 1, A1, phi_start)
+        u = np.atleast_2d(np.asarray(u0, dtype=float)[:K]).copy()
     else:
         u = np.atleast_2d(np.asarray(u_init, dtype=float)).copy()
 
     phi = (np.ones(K) if phi_mode == "one"
            else (np.full(K, float(s2)) if phi_init is None
-                 else np.asarray(phi_init, dtype=float).copy()))
+                 else np.asarray(phi_init, dtype=float).reshape(-1).copy()))
+    if phi.size == 1 and K > 1:            # a scalar start for every component
+        phi = np.full(K, float(phi[0]))
+    if phi.size != K:
+        raise ValueError(f"phi_init has {phi.size} entries for {K} components")
     pi = (np.full(K, 1.0 / K) if pi_init is None
           else np.asarray(pi_init, dtype=float).copy())
 
@@ -209,12 +216,12 @@ def fit_gaussian_mixture(X, y, K, phi_mode="free", lambda_u=1e-6, lambda_pi=1.0,
 
 
 def bic(fit: MixtureFit, n_eff: float) -> float:
-    """``-2 pll + d ln n`` for one fitted mixture: the criterion of the paper.
+    """``-2 lnL + d ln n`` for one fitted mixture: the criterion of the paper.
 
     No mode is required, so a count whose fit puts a weight on the boundary is
     still ranked; :func:`lbic` is the version that declines to rank it.
     """
-    return _criteria.bic(fit.pll, n_eff, fit.df)
+    return _criteria.bic(fit.ll, n_eff, fit.df)
 
 
 def pbic(fit: MixtureFit, n_eff: float, profile_utilities: bool = True) -> float:
@@ -266,12 +273,27 @@ def predictive_ll(fit: MixtureFit, X, y) -> float:
     return float(np.sum(mx.ravel() + np.log(np.exp(comp - mx).sum(axis=1))))
 
 
-def select(X, y, grid, phi_mode="free", **kwargs):
-    """Fit each candidate count and return the BIC-minimising fit and the curve."""
-    fits, curve = {}, {}
-    for K in grid:
-        f = fit_gaussian_mixture(X, y, K, phi_mode=phi_mode, **kwargs)
-        fits[K] = f
-        curve[K] = bic(f, len(y))
-    best_k = min(curve, key=curve.get)
-    return fits[best_k], fits, curve
+def select(X, y, phi_mode="free", **kwargs):
+    """Fit the counts the shared rule visits and return the criterion's minimum.
+
+    Same start, same subset program and same stopping rule as the application
+    (:mod:`common.selection`); ``grid`` is no longer a parameter because the rule
+    fixes the grid at the number of strict orderings and stops on the criterion.
+    """
+    phi0_prior = kwargs.get("s2")
+    if phi0_prior is None:
+        phi0_prior = 1.0 if phi_mode == "one" else 0.05
+
+    def fit(K, u0, phi0, pi0, crude=False):
+        kw = dict(kwargs)
+        if crude:
+            # this EM names its stopping rule differently from the library's
+            kw.update(max_iter=CRUDE.get("em_max_iter", 10002),
+                      tol=CRUDE["em_tol"], polish=CRUDE.get("polish", True))
+        f = fit_gaussian_mixture(X, y, K, phi_mode=phi_mode, u_init=u0,
+                                 phi_init=phi0, pi_init=pi0, **kw)
+        return f.u, f.phi, f.pi, bic(f, len(y)), f
+
+    best_k, best, info, payloads = select_counts(fit, X, y, s2=float(phi0_prior))
+    return best, payloads, info["curve"]
+

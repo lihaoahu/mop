@@ -17,8 +17,7 @@
         "description": "Random ground truth; the mixture is never worse and is better where the truth has more than one component",
         "K_values": [
           1,
-          2,
-          4
+          2
         ]
       },
       "noise": {

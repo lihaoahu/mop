@@ -5,11 +5,17 @@
   "lambda_pi": 1.0,
   "_lambda_pi_note": "Dirichlet concentration on the mixture weights; 1 is the uniform prior",
   "lambda_sigma_over_n": 0.02,
-  "_lambda_sigma_note": "lambda_sigma = 0.02 * nJ, i.e. nJ / 50, with nJ the number of judgments in the fitted subset. This was written as 0.05 when the file was first created, which is a different prior by a factor of 2.5: 1/50 = 0.02, and 0.05 would be nJ/20. The mistake was caught because the case study stopped reproducing its recorded output: at 0.05 the corpus pBIC curve put its minimum at K=3 instead of at K=4. It is the strength of a single-parameter prior, so lambda_sigma > 2 is what the prior mean needs, not the mode; with nJ = 5401 it is 108.02.",
+  "_lambda_sigma_note": "lambda_sigma = 0.02 * nJ, i.e. nJ / 50, with nJ the number of judgments in the fitted subset. This was written as 0.05 when the file was first created, which is a different prior by a factor of 2.5: 1/50 = 0.02, and 0.05 would be nJ/20. The mistake was caught because the case study stopped reproducing its recorded output: at 0.05 the corpus pBIC curve put its minimum at K=3 instead of at K=4. It is the strength of a single-parameter prior, so lambda_sigma > 2 is what the prior mean needs, not the mode; with nJ = 7,732 it is 154.64.",
   "prior_mode_phi0": "data",
   "_prior_mode_phi0_note": "Scale parameter of the inverse-gamma prior on the dispersion, not a quantity the model estimates. 'data' uses mop.inference.prior_mode_phi0(X, y), the pooled residual scale of the fitted subset, which is what the case study uses. The simulation passes its design dispersion (0.05) explicitly, because there the pooled residual measures the between-component variance rather than the within-component scale the prior is meant to describe.",
   "max_components": 9,
   "_max_components_note": "computational search limit, applied together with the ordinal bound: the grid stops at min(A!, max_components), so a problem with A = 2 alternatives is searched to 2 components and one with A = 4 to 9. A! is the number of strict preference orderings; beyond it at least two components share an ordering by the pigeonhole principle.",
-  "selection_criterion": "pBIC",
+  "selection_criterion": "BIC",
+  "_selection_criterion_note": "BIC = -2 lnL + d ln n at the fitted estimate, with no prior-density term: the priors make the likelihood bounded and the mode unique, they are not information about the parameters. It was recorded as 'pBIC' while the criterion also subtracted 2 ln f_0, which grows linearly in the count and made the effective penalty about 3.4 ln n; the case study's count moved from four to two when lambda_u was tightened, which is what exposed it.",
+  "crude_em": {
+    "em_tol": 0.01,
+    "polish": false
+  },
+  "_crude_em_note": "The short run used only to rank the insertions of one count: each pool component is added to the mode below, the fit stops once the log-posterior moves by less than a hundredth of itself, and the criterion of that run orders the candidates. Capping the iterations as well was tried and changes none of the counts, so the relative change alone is the rule. The Newton finish is switched off here: it costs as much as the run it finishes, and ranking insertions does not need the mode. The winner alone is refined to convergence. Ranking on the criterion of the plugged-in configuration instead was tried and fails, because the added component's utilities and weight are still far from where they settle; ranking costs one short run per candidate and is what makes the chain reliable.",
   "reference_type": "燃油"
 }

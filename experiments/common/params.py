@@ -34,6 +34,9 @@ prior_mode_phi0: object = _get("prior_mode_phi0")
 
 selection_criterion: str = _get("selection_criterion")
 
+#: keyword arguments of the short EM run that ranks the insertions of a count
+CRUDE: dict = dict(_get("crude_em"))
+
 reference_type: str = _get("reference_type")
 
 

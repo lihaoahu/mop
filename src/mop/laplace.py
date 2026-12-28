@@ -214,14 +214,27 @@ def ln_det_hessian(X, y, u, phi, pi, response, omega=None, u_bar=None,
     ipi = lambda mm: a1 * k + n_phi + mm
 
     # utilities: gamma_p (h_p + s_p^2) on the diagonal, minus gamma_p gamma_r
-    # s_p s_r between components, plus the ridge from the prior
+    # s_p s_r between components, plus the ridge from the prior.
+    #
+    # The cross blocks are all inner products of the same scaled design,
+    # ``sum_k a_kp a_kr x_k x_k'`` with ``a_kp = gamma_kp s_kp``, so they are read
+    # off one product of the stacked scaled design instead of one product per
+    # pair: at twenty-four components the pair loop is 276 small products where a
+    # single one of size (k a1) suffices, and the difference is the largest cost
+    # in the Hessian at the counts the grid explores.
+    scale = gam * s                                        # (n, k)
+    stacked = (X[:, :, None] * scale[:, None, :]).transpose(0, 2, 1).reshape(
+        n, k * a1)                                         # (n, k*a1), block p first
+    gram = stacked.T @ stacked                             # (k*a1, k*a1)
     for p in range(k):
         for r in range(p, k):
             if p == r:
-                w = gam[:, p] * (h[:, p] + s[:, p] ** 2) - (gam[:, p] * s[:, p]) ** 2
+                w = (gam[:, p] * (h[:, p] + s[:, p] ** 2)
+                     - (gam[:, p] * s[:, p]) ** 2)
+                block = -(X.T @ (X * w[:, None]))
             else:
-                w = -(gam[:, p] * s[:, p]) * (gam[:, r] * s[:, r])
-            block = -(X.T @ (X * w[:, None]))
+                # w = -(gamma_p s_p)(gamma_r s_r), so the outer minus sign cancels
+                block = gram[p * a1:(p + 1) * a1, r * a1:(r + 1) * a1]
             if p == r:
                 block = block + (lam_u[p] / phi[p]) * np.eye(a1)
             H[iu(p), iu(r)] = block

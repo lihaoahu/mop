@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common.fit import fit_mop                                        # noqa: E402
 from common.paths import ENERGY_PAIRS, T, TYPE_MAP, result            # noqa: E402
 from common.single import fit_single_k1                               # noqa: E402
+from case_study.estimator import run_mop                              # noqa: E402
 
 EPS = 1e-10
 HOLDOUT_MAX_K = 4          # the search stops at A, not at A!
@@ -169,6 +170,24 @@ def score_one(mu, s2, pis, X, y):
     }
 
 
+def select_in_fold(train):
+    """The paper's own selection rule, applied to the training fold.
+
+    Same anchor, pool, subset program and stopping rule as the estimate itself, so
+    the count a fold returns is comparable with the count the full sample returns;
+    a different selector would make the comparison a test of two rules rather than
+    of out-of-sample transfer.
+    """
+    pairs = [{"ft": T[int(p["ft"])], "lt": T[int(p["lt"])], "score": p["score"]}
+             for p in train]
+    k, best, _, _ = run_mop(pairs)
+    mixture = best["mixture"]
+    return {"k": int(k),
+            "priorities": np.asarray(mixture["priorities"], float),
+            "pis": np.asarray(mixture["pis"], float),
+            "sigma2": np.asarray(mixture["inconsistencies"], float)}
+
+
 def run_cv(pairs, n_folds=5, random_seed=42):
     arr = np.array(pairs, dtype=object)
     dims = np.array([p["dimension"] for p in pairs])
@@ -185,7 +204,7 @@ def run_cv(pairs, n_folds=5, random_seed=42):
         Xtr, _ = design(train)
         Xte, yte = design(test)
 
-        st = fit_mop(train, NA, max_K=HOLDOUT_MAX_K)
+        st = select_in_fold(train)
         mu = component_means(st["priorities"])
 
         st1 = fit_single_k1(train, NA)

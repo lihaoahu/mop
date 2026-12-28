@@ -67,7 +67,7 @@ def _one_rep(job):
     row = {"k_true": k_true}
     for mode in MODES:
         t0 = time.perf_counter()
-        best, _, curve = select(Xtr, ytr, (1, 2, 3, 4), phi_mode=mode, **kw)
+        best, _, curve = select(Xtr, ytr, phi_mode=mode, **kw)
         row[f"k_{mode}"] = best.n_components
         row[f"gap_{mode}"] = _gap(curve)
         row[f"ll_{mode}"] = predictive_ll(best, Xte, yte) / len(te)

@@ -13,33 +13,30 @@ import numpy as np
 from scipy.stats import norm
 
 import mop.inference as inference
-from mop.initialization import kridge
 from mop.mixture_of_priorities import expected_utility
 
 from common.params import lambda_pi, lambda_sigma_for, lambda_u
 from common.paths import ABBREV, T, result
 
-from case_study.estimator import EPS, LINK, as_pcvector, design, load_pairs
+from case_study.estimator import (EPS, LINK, as_pcvector, design, load_pairs,
+                                  run_mop)
 
 OUT = result("curvature.json")
-K = 4
-
-
 def main():
-    pcv = as_pcvector(load_pairs())
+    pairs = load_pairs()
+    pcv = as_pcvector(pairs)
     n_j = len(pcv)
     X, y = design(pcv)
     n_a = X.shape[1] + 1
-    lu, lpi, ls = lambda_u, lambda_pi, lambda_sigma_for(n_j)
+    ls = lambda_sigma_for(n_j)
 
-    u0, phi_init, mp_init = kridge(X, y, K)
-    res = inference.fit_mixture(pcv, LINK, K, lambda_u=lu, lambda_pi=lpi,
-                        lambda_sigma=ls, u_init=u0, sigma2_init=phi_init,
-                        mp_init=mp_init)
-    d = res.to_dict()
-    pis = np.asarray(d["mixture"]["pis"], dtype=float)
-    phis = np.asarray(d["mixture"]["inconsistencies"], dtype=float)
-    ws = np.asarray(d["mixture"]["priorities"], dtype=float)
+    # the fit the paper reports, not a separate one from a different start: the
+    # curvature is a property of the selected mode
+    K, best, _, _ = run_mop(pairs)
+    mix = best["mixture"]
+    pis = np.asarray(mix["pis"], dtype=float)
+    phis = np.asarray(mix["inconsistencies"], dtype=float)
+    ws = np.asarray(mix["priorities"], dtype=float)
 
     # Utilities on the log scale against the benchmark alternative, which is the
     # parameterisation of the fit.

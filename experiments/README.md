@@ -6,10 +6,10 @@ what it produces, so a reader who wants the numbers behind one table runs one
 stage.
 
 ```bash
-python experiments/run_all.py --list          # the stages
-python experiments/run_all.py                 # everything, about 30 minutes
-python experiments/run_all.py --only holdout  # one table
-python experiments/run_all.py --quick         # smoke test; numbers differ
+python experiments/run_all.py --list                 # the stages
+python experiments/run_all.py                        # everything, about 30 minutes
+python experiments/run_all.py --only holdout         # one table
+python experiments/run_all.py --quick                # smoke test; numbers differ
 ```
 
 The run needs the environment of `pyproject.toml` (`uv sync`). Stages are
@@ -18,56 +18,51 @@ own without disturbing the rest.
 
 ## What the paper reports, and where it comes from
 
-Main text. `T#` and `F#` are the table and figure numbers of the manuscript.
+Main text.
 
 | In the paper | Stage | Artifact |
 |---|---|---|
-| T1 recovery, five conditions | `validation/recovery.py` | `results/recovery.json` |
-| F1 cost of pinning the dispersion | `validation/separability.py` | `results/separability.json` |
-| the ratio `phi_hat/phi`, 0.93–1.14 | `validation/dispersion.py` | `results/dispersion.json` |
-| the binomial protocol, 0.53 and -0.46 | `validation/binomial.py` | `results/binomial.json` |
-| T2 four-component fit, BIC 18,339.8 | `case_study/fits.py` | `results/tables.json` |
-| T3 the seven dimensions, K-hat and Delta-ell | `case_study/dim_curves.py` | `results/dim_curves.json` |
-| T4 component-level estimates | `case_study/fits.py` | `results/tables.json` |
-| F3 BIC against the number of components | `case_study/bic_curve.py` | `results/bic_curve.json` |
-| bootstrap 51.0 / 28.0 / 13.0 / 8.0 | `case_study/bootstrap.py` | `results/bootstrap.json` |
-| the count of 4 is a criterion's number | `case_study/dim_curves.py` | `results/dim_curves.json` |
-| curvature -18 to -1,626 | `case_study/curvature.py` | `results/curvature.json` |
-| -0.049 on the six named dimensions | `case_study/claims.py` | `results/claims.json` |
+| Table 1 recovery, four conditions | `validation/recovery.py` | `results/recovery.json` |
+| Figure 1 cost of pinning the dispersion | `validation/separability.py` | `results/separability.json` |
+| Table 2 four-component mixture, BIC 21,596.2 | `case_study/fits.py` | `results/tables.json` (`overall`) |
+| Table 3 responsibility by dimension | `case_study/responsibility.py` | `results/responsibility.json` |
+| yearly fits, 2025 and 2026 | `case_study/fits.py` | `results/tables.json` (`years`) |
+| BIC 282.3 below three and 44.7 below five | `case_study/bic_curve.py` | `results/bic_curve.json` |
+| bootstrap: K=4 in 94.5%, first choice 88.5%, full order 79.0% | `case_study/bootstrap.py` | `results/bootstrap.json` |
 
 Online supplement.
 
 | In the supplement | Stage | Artifact |
 |---|---|---|
-| S3 holdout, log score and CRPS | `case_study/holdout.py` | `results/holdout.json` |
-| S4 retained gain, fold-level count | `case_study/holdout.py` | `results/holdout.json` |
-| S5 the two yearly fits | `case_study/fits.py` | `results/tables.json` |
-| 25 of 35 dimension-fold comparisons | `case_study/holdout.py` | `results/holdout.json` |
-| the degenerate component (T2, S5) | `case_study/audit.py` | `results/audit.json` |
+| holdout, log score and CRPS, retained gain | `case_study/holdout.py` | `results/holdout.json` |
+| fits within each dimension | `case_study/dim_curves.py` | `results/dim_curves.json` |
+| the binomial protocol | `validation/binomial.py` | `results/binomial.json` |
+| the design result and its proof | `validation/design.py` | `results/design.json` |
+| dispersion recovery ratio | `validation/dispersion.py` | `results/dispersion.json` |
 
-Two figures only read these artifacts: the BIC curve reads
-`results/bic_curve.json` and the separability figure reads
-`results/separability.json`. Both are typeset in the paper's source tree, which
-is not part of this package.
+Figures 3 and 4 (word clouds and state composition) are typeset in the paper's
+source tree from the corpus quotations and `results/responsibility.json`; they
+are not computed by a stage here. Figure 2 is a hand-drawn pipeline diagram.
 
 ## Layout
 
 ```
 config/       the hyperparameters, the corpus paths, the energy-type mapping
 common/       paths, parameters, the reference EM, the P=1 model, metrics,
-              synthetic data, replicate-level parallelism
-validation/   Section 3.1: recovery, separability, dispersion, binomial
-case_study/   Section 3.2: corpus, estimator, tables, bootstrap, holdout,
-              specification, curvature, claims, audit
+              synthetic data, selection, replicate-level parallelism
+validation/   Section 3.1: recovery, separability, dispersion, binomial, design
+case_study/   Section 3.2: corpus, estimator, selection, tables, bootstrap,
+              holdout, responsibility, diagnostics
 results/      one JSON per stage, and the numbers the paper reports
 ```
 
 Three rules the code follows:
 
 * **One estimator.** Every case-study number goes through `case_study/estimator.py`
-  with the priors of `config/mop_params.json` and a K-Ridge start from scratch at
-  every candidate count. A chained start changes the selected count, because a
-  small count's near-degenerate component is a bad seed for the next one.
+  with the priors of `config/mop_params.json`. The count is chosen by
+  `case_study/selection.py`: an anchor count is fitted once, its positive-weight
+  components form a pool, and each smaller count starts from the most
+  representative and separated subset of that pool.
 * **Replicates are seeded individually**, `base + 1000003 * r`, so `--jobs 1` and
   `--jobs 14` produce the same artifact and a referee can rerun replicates 100–140.
 * **Artifacts carry no wall-clock time.** Fits are timed and printed, never stored,
@@ -81,21 +76,21 @@ into an artifact that was not rerun.
 
 ## Not in this package
 
-The corpus starts at `case_study/energy_pairs.jsonl`: 5,401 cross-energy-type
-judgments with their dimension labels, extracted from 2,328 items. A line holds
-the item's `article_id`, `url`, `title`, `page_type` and `publish_time`, and under
-`comparison_pairs` the judgments read from it: the two alternatives, their energy
-types, the dimension, the judged probability and the sentence the judgment came
-from. The crawled text and the comments are not redistributed. The two stages
-that produce it — the crawler and the classifier-plus-LLM extractor — are
-separate projects with their own dependencies and are not imported by anything
-here. `config/case_study.json` records their configuration and the classifier's
-recorded evaluation, and `sections/AA_appendix.tex` in the manuscript reproduces
-the prompts, so the extraction is documented even where it is not rerun.
+The corpus starts at `case_study/energy_pairs.jsonl`: 7,732 cross-energy-type
+judgments with their dimension labels, extracted from 1,468 items (6,198
+comparisons after splitting generic new-energy comparisons into three types). A
+line holds the item's `article_id`, `url`, `title`, `page_type` and
+`publish_time`, and under `comparison_pairs` the judgments read from it: the two
+alternatives, their energy types, the judged probability, the dimension, the
+explicit/implicit basis, and the verbatim quotations. The crawled text and the
+comments are not redistributed. The two stages that produce it — the crawler and
+the classifier-plus-LLM extractor — are separate projects with their own
+dependencies and are not imported by anything here. `config/case_study.json`
+records their configuration and the paper's online supplement reproduces the
+prompts, so the extraction is documented even where it is not rerun.
 
 ## Cost
 
-About half an hour on fourteen cores. `recovery` (500 replicates x 5
-conditions) is 17 minutes of it and `separability` (1,000 x 8 cells) five;
-`binomial` and `bootstrap` are a minute or two each, and every other stage is
-under a minute.
+About half an hour on fourteen cores. `bootstrap` (200 article-level resamples)
+and `holdout` (five-fold, per dimension) dominate it; every other stage is under
+a minute except `recovery` and `separability`.

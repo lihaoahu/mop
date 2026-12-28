@@ -96,7 +96,7 @@ def separated_pair(n_alt, delta, rng, base=None):
 
 
 # --------------------------------------------------------------------------
-# the five conditions of Table 1
+# the four conditions of Table 1
 # --------------------------------------------------------------------------
 
 def generate_cancellation():

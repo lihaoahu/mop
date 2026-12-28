@@ -18,6 +18,7 @@ from mop.initialization import kridge
 from mop.mixture_of_priorities import expected_utility
 
 from common.params import (
+    CRUDE,
     LAMBDA_SIGMA_OVER_N,
     max_components_for,
     lambda_pi,
@@ -199,52 +200,77 @@ def fit_arrays(pcv, k, X=None, y=None):
 # selection
 # --------------------------------------------------------------------------
 
-def run_mop(pairs, trace=None):
-    """Fit the grid and return the BIC-selected fit.
+def run_mop(pairs, trace=None, k_max=None, laplace=False):
+    """Fit the grid by the divergence-subset initialization and return the selected fit.
 
-    Returns ``(k, fit, expected_utility_vector, n_judgments)``, where ``fit`` is the
+    The count is chosen by :mod:`case_study.selection`: the anchor count follows
+    from the sample size and the number of alternatives, the anchor is fitted once
+    from the K-Ridge start, its positive-weight components form the candidate
+    pool, and each count from one to the pool size is started from the most
+    representative and separated subset of that pool and fitted once. Returns
+    ``(k, fit, expected_utility_vector, n_judgments)``, where ``fit`` is the
     ``to_dict`` of the selected model that the tables read. ``trace``, when given,
-    receives the whole curve, which is what Figure 3 plots.
+    receives the curve and the initial values used at each count.
     """
+    from case_study import selection as sel
+
     n_j = len(pairs)
     pcv = as_pcvector(pairs)
     X, y = design(pcv)
     n_alt = X.shape[1] + 1
+    lu, lpi, ls = lambda_u, lambda_pi, lambda_sigma_for(n_j)
+    s2 = float(inference.prior_mode_phi0(X, y))
 
-    models, bic_vals, lbic_vals, pbic_vals = {}, {}, {}, {}
-    warm = None
-    for k in range(1, max_components_for(n_alt) + 1):
-        result, bi, lb, pb = fit_at(pcv, k, X, y)
-        if not np.isfinite(lb) and warm is not None:
-            # The from-scratch fit put a weight on the boundary, where the
-            # Laplace version is undefined.  That is a property of the start, not
-            # of the count: refit from the previous count's mode plus one seed,
-            # and keep whichever mode has the higher posterior.  The BIC does not
-            # need this -- it is defined either way -- but the supplement reports
-            # the determinant, and a bound is worth one refit.
-            alt, bi_alt, lb_alt, pb_alt = fit_at(pcv, k, X, y, warm=warm)
-            if np.isfinite(lb_alt) and _posterior(alt, X, y) > _posterior(result, X, y):
-                result, bi, lb, pb = alt, bi_alt, lb_alt, pb_alt
+    design_matrix = (X, y)
+
+    def fit(pcv_, k, u0, phi0, pi0, crude=False):
+        return inference.fit_mixture(pcv_, LINK, k, lambda_u=lu, lambda_pi=lpi,
+                                     lambda_sigma=ls, s2=s2, u_init=u0,
+                                     sigma2_init=phi0, mp_init=pi0,
+                                     design=design_matrix,
+                                     **(CRUDE if crude else {}))
+
+    info, models = sel.select(pcv, X, y, fit, k_max=k_max, lambda_u=lu,
+                              lambda_sigma=ls, lambda_pi=lpi, s2=s2)
+
+    best_k = info["best_k"]
+    if best_k is None:
+        raise RuntimeError("no count has a finite BIC")
+
+    fitted, bic_vals, lbic_vals, pbic_vals = {}, {}, {}, {}
+    for k, result in models.items():
+        bi = float(inference.bic(pcv, result, LINK, lambda_u=lu,
+                                 lambda_sigma=ls, lambda_pi=lpi, s2=s2,
+                                 design=design_matrix))
+        pb = float(inference.pbic(pcv, result, LINK, lambda_u=lu,
+                                  lambda_sigma=ls, lambda_pi=lpi, s2=s2,
+                                  design=design_matrix))
+        if laplace:
+            lb = float(inference.lbic(pcv, result, LINK, lambda_u=lu,
+                                      lambda_sigma=ls, lambda_pi=lpi, s2=s2,
+                                      design=design_matrix))
+        else:
+            lb = float("inf")
         steps = (result._polish or {}).get("steps") if result._polish is not None else None
-        models[str(k)] = {**result.to_dict(), "bic": bi, "lbic": lb, "pbic": pb,
+        fitted[str(k)] = {**result.to_dict(), "bic": bi, "lbic": lb, "pbic": pb,
                           "polish_steps": steps}
         bic_vals[k], lbic_vals[k], pbic_vals[k] = bi, lb, pb
-        warm = mode_arrays(result, X)
-        if len(result) < k:
-            break
 
-    defined = {k: v for k, v in bic_vals.items() if np.isfinite(v)}
-    if not defined:
-        raise RuntimeError("no count has a finite BIC")
-    best_k = min(defined, key=defined.get)
-    best = models[str(best_k)]
+    best = fitted[str(best_k)]
     weighted = expected_utility(best["mixture"]["priorities"],
                                 best["mixture"]["pis"])
     if trace is not None:
-        trace["bic_vals"] = dict(bic_vals)
-        trace["lbic_vals"] = dict(lbic_vals)
-        trace["pbic_vals"] = dict(pbic_vals)
-        trace["undefined"] = sorted(k for k in lbic_vals
-                                    if not np.isfinite(lbic_vals[k]))
-        trace["models"] = models
+        trace.update({
+            "bic_vals": dict(bic_vals),
+            "lbic_vals": dict(lbic_vals),
+            "pbic_vals": dict(pbic_vals),
+            "undefined": sorted(k for k in lbic_vals
+                                if not np.isfinite(lbic_vals[k])),
+            "models": fitted,
+            "selection": {k: v for k, v in info.items() if k != "divergence"},
+            "anchor": info["anchor"],
+            "inits": {k: v["init"] for k, v in info["fits"].items()},
+            "stopped": info["stopped"],
+            "n_fits": info["n_fits"],
+        })
     return best_k, best, weighted, n_j

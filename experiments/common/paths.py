@@ -12,7 +12,7 @@ CONFIG_DIR = EXPERIMENTS / "config"
 RESULTS = EXPERIMENTS / "results"
 FIGURES = PROJECT / "manuscript" / "figures"
 
-#: the committed corpus: 5,401 cross-energy-type judgments, one article per line
+#: the committed corpus: 7,732 cross-energy-type judgments, one item per line
 ENERGY_PAIRS = EXPERIMENTS / "case_study" / "energy_pairs.jsonl"
 
 

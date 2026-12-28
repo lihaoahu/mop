@@ -1,8 +1,11 @@
 """Selection criterion, defined once for every path that reports a BIC.
 
-BIC = -2 lnL(theta_hat) - 2 ln f_0(theta_hat) + d ln n, with f_0 the joint prior of
-the model. Keeping it in one module is what makes counts comparable across the
-different observation families.
+BIC = -2 lnL(theta_hat) + d ln n, the standard form, with d the number of free
+parameters. The likelihood is evaluated at the fitted estimate, which is a
+maximum a posteriori estimate: the priors make the mixture likelihood bounded and
+are not information about the parameters, so they do not enter the criterion.
+Keeping it in one module is what makes counts comparable across the observation
+families.
 """
 
 
@@ -41,12 +44,12 @@ def log_prior_utilities(u, phi, lambda_u, u_bar=None) -> float:
     return float(total)
 
 
-def bic(penalised_ll: float, n_eff: float, n_free: int) -> float:
-    """``-2 pll + d ln n``. Needs no mode, so a boundary weight can still be ranked."""
+def bic(log_likelihood: float, n_eff: float, n_free: int) -> float:
+    """``-2 lnL + d ln n``. Needs no mode, so a boundary weight can still be ranked."""
     n = float(n_eff)
     if not np.isfinite(n) or n <= 0.0:
         raise ValueError(f"BIC needs a positive sample size, got {n_eff!r}")
-    return -2.0 * float(penalised_ll) + int(n_free) * np.log(n)
+    return -2.0 * float(log_likelihood) + int(n_free) * np.log(n)
 
 
 def lbic(penalised_ll: float, ln_det_h: float, n_free: int) -> float:
