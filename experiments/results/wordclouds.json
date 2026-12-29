@@ -1,0 +1,1724 @@
+{
+  "cost": {
+    "n_citations": 2572,
+    "n_terms": 215,
+    "top_terms": [
+      {
+        "term": "cost",
+        "count": 645
+      },
+      {
+        "term": "fuel consumption",
+        "count": 613
+      },
+      {
+        "term": "maintenance",
+        "count": 350
+      },
+      {
+        "term": "charging",
+        "count": 302
+      },
+      {
+        "term": "highway",
+        "count": 282
+      },
+      {
+        "term": "engine",
+        "count": 248
+      },
+      {
+        "term": "price",
+        "count": 242
+      },
+      {
+        "term": "electricity cost",
+        "count": 236
+      },
+      {
+        "term": "battery",
+        "count": 233
+      },
+      {
+        "term": "resale value",
+        "count": 205
+      },
+      {
+        "term": "per 100 km",
+        "count": 190
+      },
+      {
+        "term": "commuting",
+        "count": 187
+      },
+      {
+        "term": "fuel cost",
+        "count": 185
+      },
+      {
+        "term": "cheaper",
+        "count": 171
+      },
+      {
+        "term": "daily use",
+        "count": 158
+      },
+      {
+        "term": "running cost",
+        "count": 152
+      },
+      {
+        "term": "low-charge fuel use",
+        "count": 146
+      },
+      {
+        "term": "list price",
+        "count": 132
+      },
+      {
+        "term": "long term",
+        "count": 130
+      },
+      {
+        "term": "fuel-saving",
+        "count": 126
+      },
+      {
+        "term": "cost of ownership",
+        "count": 126
+      },
+      {
+        "term": "city driving",
+        "count": 112
+      },
+      {
+        "term": "low charge",
+        "count": 112
+      },
+      {
+        "term": "fuel price",
+        "count": 112
+      },
+      {
+        "term": "same segment",
+        "count": 112
+      },
+      {
+        "term": "repair",
+        "count": 107
+      },
+      {
+        "term": "chargers",
+        "count": 104
+      },
+      {
+        "term": "energy use",
+        "count": 104
+      },
+      {
+        "term": "refueling",
+        "count": 100
+      },
+      {
+        "term": "simplicity",
+        "count": 100
+      },
+      {
+        "term": "upkeep",
+        "count": 95
+      },
+      {
+        "term": "per 10,000 km",
+        "count": 95
+      },
+      {
+        "term": "long distance",
+        "count": 94
+      },
+      {
+        "term": "purchase",
+        "count": 90
+      },
+      {
+        "term": "savings",
+        "count": 89
+      },
+      {
+        "term": "convenience",
+        "count": 84
+      },
+      {
+        "term": "city",
+        "count": 84
+      },
+      {
+        "term": "drive mode",
+        "count": 83
+      },
+      {
+        "term": "features",
+        "count": 83
+      },
+      {
+        "term": "economy",
+        "count": 82
+      },
+      {
+        "term": "range",
+        "count": 82
+      },
+      {
+        "term": "test cycle",
+        "count": 81
+      },
+      {
+        "term": "efficiency",
+        "count": 76
+      },
+      {
+        "term": "motor",
+        "count": 76
+      },
+      {
+        "term": "replacement",
+        "count": 70
+      },
+      {
+        "term": "electricity use",
+        "count": 67
+      },
+      {
+        "term": "value for money",
+        "count": 66
+      },
+      {
+        "term": "transmission",
+        "count": 62
+      },
+      {
+        "term": "direct drive",
+        "count": 61
+      },
+      {
+        "term": "used cars",
+        "count": 57
+      },
+      {
+        "term": "mileage",
+        "count": 53
+      },
+      {
+        "term": "residual value",
+        "count": 50
+      },
+      {
+        "term": "stability",
+        "count": 50
+      },
+      {
+        "term": "WLTC",
+        "count": 49
+      },
+      {
+        "term": "maturity",
+        "count": 45
+      },
+      {
+        "term": "owners",
+        "count": 44
+      },
+      {
+        "term": "energy loss",
+        "count": 41
+      },
+      {
+        "term": "petrol use",
+        "count": 41
+      },
+      {
+        "term": "performance",
+        "count": 38
+      },
+      {
+        "term": "electric range",
+        "count": 37
+      }
+    ]
+  },
+  "driving_experience": {
+    "n_citations": 1092,
+    "n_terms": 178,
+    "top_terms": [
+      {
+        "term": "power",
+        "count": 353
+      },
+      {
+        "term": "quietness",
+        "count": 289
+      },
+      {
+        "term": "engine",
+        "count": 277
+      },
+      {
+        "term": "acceleration",
+        "count": 271
+      },
+      {
+        "term": "smoothness",
+        "count": 230
+      },
+      {
+        "term": "driving",
+        "count": 216
+      },
+      {
+        "term": "motor",
+        "count": 201
+      },
+      {
+        "term": "noise",
+        "count": 145
+      },
+      {
+        "term": "jerkiness",
+        "count": 137
+      },
+      {
+        "term": "drivetrain",
+        "count": 132
+      },
+      {
+        "term": "driving experience",
+        "count": 131
+      },
+      {
+        "term": "highway",
+        "count": 101
+      },
+      {
+        "term": "performance",
+        "count": 92
+      },
+      {
+        "term": "output",
+        "count": 92
+      },
+      {
+        "term": "launch",
+        "count": 88
+      },
+      {
+        "term": "response",
+        "count": 81
+      },
+      {
+        "term": "gear shift",
+        "count": 80
+      },
+      {
+        "term": "build quality",
+        "count": 67
+      },
+      {
+        "term": "torque",
+        "count": 67
+      },
+      {
+        "term": "drive mode",
+        "count": 62
+      },
+      {
+        "term": "0-100 km/h",
+        "count": 52
+      },
+      {
+        "term": "comfort",
+        "count": 47
+      },
+      {
+        "term": "low charge",
+        "count": 47
+      },
+      {
+        "term": "low speed",
+        "count": 45
+      },
+      {
+        "term": "city driving",
+        "count": 45
+      },
+      {
+        "term": "city",
+        "count": 44
+      },
+      {
+        "term": "driving fun",
+        "count": 44
+      },
+      {
+        "term": "charging",
+        "count": 43
+      },
+      {
+        "term": "fuel consumption",
+        "count": 42
+      },
+      {
+        "term": "handling",
+        "count": 41
+      },
+      {
+        "term": "overtaking",
+        "count": 40
+      },
+      {
+        "term": "commuting",
+        "count": 40
+      },
+      {
+        "term": "features",
+        "count": 39
+      },
+      {
+        "term": "range",
+        "count": 39
+      },
+      {
+        "term": "mechanical",
+        "count": 39
+      },
+      {
+        "term": "smart features",
+        "count": 37
+      },
+      {
+        "term": "electric drive",
+        "count": 35
+      },
+      {
+        "term": "transmission",
+        "count": 34
+      },
+      {
+        "term": "horsepower",
+        "count": 34
+      },
+      {
+        "term": "ride quality",
+        "count": 33
+      },
+      {
+        "term": "daily use",
+        "count": 31
+      },
+      {
+        "term": "body",
+        "count": 30
+      },
+      {
+        "term": "long distance",
+        "count": 30
+      },
+      {
+        "term": "throttle",
+        "count": 29
+      },
+      {
+        "term": "structure",
+        "count": 28
+      },
+      {
+        "term": "comfortable",
+        "count": 28
+      },
+      {
+        "term": "direct drive",
+        "count": 27
+      },
+      {
+        "term": "start-up",
+        "count": 27
+      },
+      {
+        "term": "chassis",
+        "count": 26
+      },
+      {
+        "term": "rpm",
+        "count": 26
+      },
+      {
+        "term": "intelligence",
+        "count": 26
+      },
+      {
+        "term": "all-wheel drive",
+        "count": 25
+      },
+      {
+        "term": "vibration",
+        "count": 25
+      },
+      {
+        "term": "engine note",
+        "count": 22
+      },
+      {
+        "term": "battery",
+        "count": 21
+      },
+      {
+        "term": "tuning",
+        "count": 21
+      },
+      {
+        "term": "pick-up",
+        "count": 21
+      },
+      {
+        "term": "suspension",
+        "count": 21
+      },
+      {
+        "term": "charge level",
+        "count": 20
+      },
+      {
+        "term": "complexity",
+        "count": 20
+      }
+    ]
+  },
+  "range": {
+    "n_citations": 1123,
+    "n_terms": 192,
+    "top_terms": [
+      {
+        "term": "range",
+        "count": 744
+      },
+      {
+        "term": "long distance",
+        "count": 422
+      },
+      {
+        "term": "range anxiety",
+        "count": 398
+      },
+      {
+        "term": "charging",
+        "count": 281
+      },
+      {
+        "term": "electric range",
+        "count": 246
+      },
+      {
+        "term": "battery",
+        "count": 163
+      },
+      {
+        "term": "trips",
+        "count": 162
+      },
+      {
+        "term": "winter",
+        "count": 137
+      },
+      {
+        "term": "anxiety",
+        "count": 130
+      },
+      {
+        "term": "energy replenishment",
+        "count": 111
+      },
+      {
+        "term": "commuting",
+        "count": 101
+      },
+      {
+        "term": "worry",
+        "count": 91
+      },
+      {
+        "term": "convenience",
+        "count": 84
+      },
+      {
+        "term": "highway",
+        "count": 82
+      },
+      {
+        "term": "daily use",
+        "count": 81
+      },
+      {
+        "term": "CLTC",
+        "count": 73
+      },
+      {
+        "term": "engine",
+        "count": 62
+      },
+      {
+        "term": "need",
+        "count": 62
+      },
+      {
+        "term": "city",
+        "count": 56
+      },
+      {
+        "term": "power",
+        "count": 55
+      },
+      {
+        "term": "full charge",
+        "count": 51
+      },
+      {
+        "term": "fuel consumption",
+        "count": 42
+      },
+      {
+        "term": "driving",
+        "count": 41
+      },
+      {
+        "term": "fuel tank",
+        "count": 40
+      },
+      {
+        "term": "low temperature",
+        "count": 39
+      },
+      {
+        "term": "degradation",
+        "count": 38
+      },
+      {
+        "term": "fill up",
+        "count": 38
+      },
+      {
+        "term": "petrol use",
+        "count": 35
+      },
+      {
+        "term": "electricity use",
+        "count": 35
+      },
+      {
+        "term": "full tank",
+        "count": 34
+      },
+      {
+        "term": "battery capacity",
+        "count": 33
+      },
+      {
+        "term": "shortcoming",
+        "count": 31
+      },
+      {
+        "term": "concern",
+        "count": 28
+      },
+      {
+        "term": "cost",
+        "count": 27
+      },
+      {
+        "term": "drive mode",
+        "count": 26
+      },
+      {
+        "term": "short trips",
+        "count": 26
+      },
+      {
+        "term": "facilities",
+        "count": 26
+      },
+      {
+        "term": "mileage",
+        "count": 25
+      },
+      {
+        "term": "peace of mind",
+        "count": 24
+      },
+      {
+        "term": "one tank",
+        "count": 24
+      },
+      {
+        "term": "quietness",
+        "count": 24
+      },
+      {
+        "term": "test cycle",
+        "count": 23
+      },
+      {
+        "term": "pain point",
+        "count": 22
+      },
+      {
+        "term": "route",
+        "count": 22
+      },
+      {
+        "term": "queuing",
+        "count": 22
+      },
+      {
+        "term": "planning",
+        "count": 22
+      },
+      {
+        "term": "city driving",
+        "count": 21
+      },
+      {
+        "term": "reliance",
+        "count": 21
+      },
+      {
+        "term": "charge level",
+        "count": 21
+      },
+      {
+        "term": "air conditioning",
+        "count": 20
+      },
+      {
+        "term": "versions",
+        "count": 19
+      },
+      {
+        "term": "stability",
+        "count": 19
+      },
+      {
+        "term": "long range",
+        "count": 19
+      },
+      {
+        "term": "maturity",
+        "count": 18
+      },
+      {
+        "term": "halved",
+        "count": 18
+      },
+      {
+        "term": "reliability",
+        "count": 18
+      },
+      {
+        "term": "smart features",
+        "count": 17
+      },
+      {
+        "term": "fuel-saving",
+        "count": 16
+      },
+      {
+        "term": "coverage",
+        "count": 16
+      },
+      {
+        "term": "fuel stations",
+        "count": 16
+      }
+    ]
+  },
+  "refueling_convenience": {
+    "n_citations": 1101,
+    "n_terms": 177,
+    "top_terms": [
+      {
+        "term": "charging",
+        "count": 802
+      },
+      {
+        "term": "chargers",
+        "count": 408
+      },
+      {
+        "term": "refueling",
+        "count": 331
+      },
+      {
+        "term": "convenience",
+        "count": 238
+      },
+      {
+        "term": "energy replenishment",
+        "count": 230
+      },
+      {
+        "term": "long distance",
+        "count": 204
+      },
+      {
+        "term": "fuel stations",
+        "count": 119
+      },
+      {
+        "term": "queuing",
+        "count": 115
+      },
+      {
+        "term": "fast charging",
+        "count": 109
+      },
+      {
+        "term": "facilities",
+        "count": 93
+      },
+      {
+        "term": "trips",
+        "count": 90
+      },
+      {
+        "term": "range anxiety",
+        "count": 88
+      },
+      {
+        "term": "city",
+        "count": 88
+      },
+      {
+        "term": "highway",
+        "count": 81
+      },
+      {
+        "term": "anxiety",
+        "count": 73
+      },
+      {
+        "term": "service areas",
+        "count": 73
+      },
+      {
+        "term": "infrastructure",
+        "count": 63
+      },
+      {
+        "term": "reliance",
+        "count": 60
+      },
+      {
+        "term": "speed",
+        "count": 54
+      },
+      {
+        "term": "efficiency",
+        "count": 53
+      },
+      {
+        "term": "fill up",
+        "count": 50
+      },
+      {
+        "term": "commuting",
+        "count": 48
+      },
+      {
+        "term": "local",
+        "count": 46
+      },
+      {
+        "term": "minutes",
+        "count": 44
+      },
+      {
+        "term": "holidays",
+        "count": 41
+      },
+      {
+        "term": "need",
+        "count": 40
+      },
+      {
+        "term": "winter",
+        "count": 39
+      },
+      {
+        "term": "driving",
+        "count": 39
+      },
+      {
+        "term": "cost",
+        "count": 38
+      },
+      {
+        "term": "network",
+        "count": 38
+      },
+      {
+        "term": "peace of mind",
+        "count": 38
+      },
+      {
+        "term": "daily use",
+        "count": 37
+      },
+      {
+        "term": "electric range",
+        "count": 36
+      },
+      {
+        "term": "charging time",
+        "count": 36
+      },
+      {
+        "term": "home",
+        "count": 35
+      },
+      {
+        "term": "public",
+        "count": 34
+      },
+      {
+        "term": "full charge",
+        "count": 34
+      },
+      {
+        "term": "remote areas",
+        "count": 32
+      },
+      {
+        "term": "worry",
+        "count": 31
+      },
+      {
+        "term": "adoption",
+        "count": 31
+      },
+      {
+        "term": "charging stations",
+        "count": 29
+      },
+      {
+        "term": "smart features",
+        "count": 26
+      },
+      {
+        "term": "installation",
+        "count": 26
+      },
+      {
+        "term": "fuel consumption",
+        "count": 25
+      },
+      {
+        "term": "half an hour",
+        "count": 25
+      },
+      {
+        "term": "coverage",
+        "count": 24
+      },
+      {
+        "term": "maturity",
+        "count": 23
+      },
+      {
+        "term": "repair",
+        "count": 23
+      },
+      {
+        "term": "planning",
+        "count": 21
+      },
+      {
+        "term": "electricity use",
+        "count": 20
+      },
+      {
+        "term": "stability",
+        "count": 20
+      },
+      {
+        "term": "high voltage",
+        "count": 20
+      },
+      {
+        "term": "fuel tank",
+        "count": 19
+      },
+      {
+        "term": "five minutes",
+        "count": 19
+      },
+      {
+        "term": "fuel-saving",
+        "count": 18
+      },
+      {
+        "term": "reliability",
+        "count": 18
+      },
+      {
+        "term": "supercharging",
+        "count": 18
+      },
+      {
+        "term": "petrol use",
+        "count": 17
+      },
+      {
+        "term": "engine",
+        "count": 17
+      },
+      {
+        "term": "range",
+        "count": 17
+      }
+    ]
+  },
+  "reliability": {
+    "n_citations": 514,
+    "n_terms": 166,
+    "top_terms": [
+      {
+        "term": "battery",
+        "count": 151
+      },
+      {
+        "term": "reliability",
+        "count": 121
+      },
+      {
+        "term": "maturity",
+        "count": 116
+      },
+      {
+        "term": "repair",
+        "count": 104
+      },
+      {
+        "term": "structure",
+        "count": 99
+      },
+      {
+        "term": "engine",
+        "count": 83
+      },
+      {
+        "term": "complexity",
+        "count": 77
+      },
+      {
+        "term": "maintenance",
+        "count": 73
+      },
+      {
+        "term": "failure rate",
+        "count": 70
+      },
+      {
+        "term": "simplicity",
+        "count": 69
+      },
+      {
+        "term": "convenience",
+        "count": 60
+      },
+      {
+        "term": "peace of mind",
+        "count": 54
+      },
+      {
+        "term": "stability",
+        "count": 54
+      },
+      {
+        "term": "transmission",
+        "count": 43
+      },
+      {
+        "term": "failures",
+        "count": 40
+      },
+      {
+        "term": "range",
+        "count": 36
+      },
+      {
+        "term": "degradation",
+        "count": 35
+      },
+      {
+        "term": "motor",
+        "count": 33
+      },
+      {
+        "term": "upkeep",
+        "count": 32
+      },
+      {
+        "term": "long term",
+        "count": 32
+      },
+      {
+        "term": "long distance",
+        "count": 32
+      },
+      {
+        "term": "mechanical",
+        "count": 28
+      },
+      {
+        "term": "durability",
+        "count": 25
+      },
+      {
+        "term": "refueling",
+        "count": 23
+      },
+      {
+        "term": "cheaper",
+        "count": 20
+      },
+      {
+        "term": "service life",
+        "count": 19
+      },
+      {
+        "term": "cycles",
+        "count": 19
+      },
+      {
+        "term": "winter",
+        "count": 18
+      },
+      {
+        "term": "warranty",
+        "count": 17
+      },
+      {
+        "term": "worry",
+        "count": 17
+      },
+      {
+        "term": "power",
+        "count": 16
+      },
+      {
+        "term": "driving",
+        "count": 15
+      },
+      {
+        "term": "economy",
+        "count": 15
+      },
+      {
+        "term": "electric drivetrain",
+        "count": 15
+      },
+      {
+        "term": "fuel consumption",
+        "count": 14
+      },
+      {
+        "term": "smart features",
+        "count": 14
+      },
+      {
+        "term": "features",
+        "count": 14
+      },
+      {
+        "term": "technology",
+        "count": 14
+      },
+      {
+        "term": "owners",
+        "count": 14
+      },
+      {
+        "term": "drivetrain",
+        "count": 13
+      },
+      {
+        "term": "risk",
+        "count": 13
+      },
+      {
+        "term": "chargers",
+        "count": 13
+      },
+      {
+        "term": "anxiety",
+        "count": 13
+      },
+      {
+        "term": "energy replenishment",
+        "count": 12
+      },
+      {
+        "term": "performance",
+        "count": 11
+      },
+      {
+        "term": "design",
+        "count": 10
+      },
+      {
+        "term": "value for money",
+        "count": 10
+      },
+      {
+        "term": "combustion engine",
+        "count": 10
+      },
+      {
+        "term": "low temperature",
+        "count": 10
+      },
+      {
+        "term": "smoothness",
+        "count": 10
+      },
+      {
+        "term": "need",
+        "count": 10
+      },
+      {
+        "term": "interior space",
+        "count": 9
+      },
+      {
+        "term": "replacement",
+        "count": 9
+      },
+      {
+        "term": "concern",
+        "count": 9
+      },
+      {
+        "term": "clutch",
+        "count": 8
+      },
+      {
+        "term": "used cars",
+        "count": 8
+      },
+      {
+        "term": "city",
+        "count": 8
+      },
+      {
+        "term": "remote areas",
+        "count": 8
+      },
+      {
+        "term": "quietness",
+        "count": 8
+      },
+      {
+        "term": "price",
+        "count": 8
+      }
+    ]
+  },
+  "policy": {
+    "n_citations": 556,
+    "n_terms": 113,
+    "top_terms": [
+      {
+        "term": "policy",
+        "count": 276
+      },
+      {
+        "term": "purchase tax",
+        "count": 254
+      },
+      {
+        "term": "green plate",
+        "count": 252
+      },
+      {
+        "term": "city",
+        "count": 183
+      },
+      {
+        "term": "subsidy",
+        "count": 155
+      },
+      {
+        "term": "traffic restriction",
+        "count": 144
+      },
+      {
+        "term": "tax relief",
+        "count": 88
+      },
+      {
+        "term": "incentives",
+        "count": 84
+      },
+      {
+        "term": "license plate",
+        "count": 76
+      },
+      {
+        "term": "purchase",
+        "count": 73
+      },
+      {
+        "term": "plate quota",
+        "count": 71
+      },
+      {
+        "term": "blue plate",
+        "count": 52
+      },
+      {
+        "term": "government",
+        "count": 49
+      },
+      {
+        "term": "plate lottery",
+        "count": 43
+      },
+      {
+        "term": "free",
+        "count": 35
+      },
+      {
+        "term": "halved",
+        "count": 35
+      },
+      {
+        "term": "Shanghai",
+        "count": 33
+      },
+      {
+        "term": "tax exemption",
+        "count": 33
+      },
+      {
+        "term": "benefits",
+        "count": 32
+      },
+      {
+        "term": "national",
+        "count": 31
+      },
+      {
+        "term": "charging",
+        "count": 30
+      },
+      {
+        "term": "road access",
+        "count": 28
+      },
+      {
+        "term": "limitation",
+        "count": 27
+      },
+      {
+        "term": "threshold",
+        "count": 26
+      },
+      {
+        "term": "odd-even restriction",
+        "count": 24
+      },
+      {
+        "term": "tier-1 cities",
+        "count": 23
+      },
+      {
+        "term": "local",
+        "count": 22
+      },
+      {
+        "term": "electric range",
+        "count": 20
+      },
+      {
+        "term": "Beijing",
+        "count": 19
+      },
+      {
+        "term": "parking",
+        "count": 19
+      },
+      {
+        "term": "energy saving",
+        "count": 19
+      },
+      {
+        "term": "convenience",
+        "count": 19
+      },
+      {
+        "term": "emissions",
+        "count": 16
+      },
+      {
+        "term": "policy incentives",
+        "count": 15
+      },
+      {
+        "term": "purchase restriction",
+        "count": 15
+      },
+      {
+        "term": "trips",
+        "count": 14
+      },
+      {
+        "term": "vehicle and vessel tax",
+        "count": 13
+      },
+      {
+        "term": "chargers",
+        "count": 13
+      },
+      {
+        "term": "big cities",
+        "count": 13
+      },
+      {
+        "term": "taxation",
+        "count": 12
+      },
+      {
+        "term": "priority",
+        "count": 12
+      },
+      {
+        "term": "daily use",
+        "count": 12
+      },
+      {
+        "term": "price",
+        "count": 11
+      },
+      {
+        "term": "power",
+        "count": 10
+      },
+      {
+        "term": "features",
+        "count": 9
+      },
+      {
+        "term": "privileges",
+        "count": 9
+      },
+      {
+        "term": "value for money",
+        "count": 8
+      },
+      {
+        "term": "environmental",
+        "count": 8
+      },
+      {
+        "term": "commuting",
+        "count": 8
+      },
+      {
+        "term": "eligibility",
+        "count": 8
+      },
+      {
+        "term": "fuel consumption",
+        "count": 7
+      },
+      {
+        "term": "shortcoming",
+        "count": 7
+      },
+      {
+        "term": "cheaper",
+        "count": 7
+      },
+      {
+        "term": "city driving",
+        "count": 7
+      },
+      {
+        "term": "fuel-saving",
+        "count": 7
+      },
+      {
+        "term": "quietness",
+        "count": 7
+      },
+      {
+        "term": "range anxiety",
+        "count": 7
+      },
+      {
+        "term": "range",
+        "count": 7
+      },
+      {
+        "term": "refueling",
+        "count": 6
+      },
+      {
+        "term": "intelligence",
+        "count": 5
+      }
+    ]
+  },
+  "other": {
+    "n_citations": 774,
+    "n_terms": 146,
+    "top_terms": [
+      {
+        "term": "smart features",
+        "count": 258
+      },
+      {
+        "term": "features",
+        "count": 206
+      },
+      {
+        "term": "interior space",
+        "count": 168
+      },
+      {
+        "term": "intelligence",
+        "count": 142
+      },
+      {
+        "term": "functions",
+        "count": 127
+      },
+      {
+        "term": "cabin",
+        "count": 91
+      },
+      {
+        "term": "technology",
+        "count": 80
+      },
+      {
+        "term": "rear seat",
+        "count": 71
+      },
+      {
+        "term": "seats",
+        "count": 63
+      },
+      {
+        "term": "assisted driving",
+        "count": 63
+      },
+      {
+        "term": "infotainment",
+        "count": 62
+      },
+      {
+        "term": "design",
+        "count": 62
+      },
+      {
+        "term": "driving",
+        "count": 58
+      },
+      {
+        "term": "battery",
+        "count": 46
+      },
+      {
+        "term": "safety",
+        "count": 45
+      },
+      {
+        "term": "assisted",
+        "count": 45
+      },
+      {
+        "term": "wheelbase",
+        "count": 42
+      },
+      {
+        "term": "comfort",
+        "count": 34
+      },
+      {
+        "term": "standard equipment",
+        "count": 34
+      },
+      {
+        "term": "need",
+        "count": 33
+      },
+      {
+        "term": "body",
+        "count": 31
+      },
+      {
+        "term": "performance",
+        "count": 29
+      },
+      {
+        "term": "trunk",
+        "count": 28
+      },
+      {
+        "term": "legroom",
+        "count": 28
+      },
+      {
+        "term": "dimensions",
+        "count": 27
+      },
+      {
+        "term": "heating",
+        "count": 27
+      },
+      {
+        "term": "chips",
+        "count": 25
+      },
+      {
+        "term": "LiDAR",
+        "count": 24
+      },
+      {
+        "term": "same segment",
+        "count": 24
+      },
+      {
+        "term": "price",
+        "count": 23
+      },
+      {
+        "term": "fires",
+        "count": 23
+      },
+      {
+        "term": "long distance",
+        "count": 22
+      },
+      {
+        "term": "engine",
+        "count": 21
+      },
+      {
+        "term": "convenience",
+        "count": 21
+      },
+      {
+        "term": "highway",
+        "count": 20
+      },
+      {
+        "term": "volume",
+        "count": 20
+      },
+      {
+        "term": "quietness",
+        "count": 19
+      },
+      {
+        "term": "response",
+        "count": 17
+      },
+      {
+        "term": "versions",
+        "count": 16
+      },
+      {
+        "term": "trips",
+        "count": 15
+      },
+      {
+        "term": "build quality",
+        "count": 15
+      },
+      {
+        "term": "chassis",
+        "count": 14
+      },
+      {
+        "term": "city",
+        "count": 14
+      },
+      {
+        "term": "charging",
+        "count": 14
+      },
+      {
+        "term": "acceleration",
+        "count": 14
+      },
+      {
+        "term": "architecture",
+        "count": 14
+      },
+      {
+        "term": "air conditioning",
+        "count": 14
+      },
+      {
+        "term": "daily use",
+        "count": 13
+      },
+      {
+        "term": "electricity use",
+        "count": 13
+      },
+      {
+        "term": "simplicity",
+        "count": 13
+      },
+      {
+        "term": "discharging",
+        "count": 12
+      },
+      {
+        "term": "cost",
+        "count": 12
+      },
+      {
+        "term": "maturity",
+        "count": 12
+      },
+      {
+        "term": "premium",
+        "count": 11
+      },
+      {
+        "term": "shortcoming",
+        "count": 11
+      },
+      {
+        "term": "styling",
+        "count": 10
+      },
+      {
+        "term": "running cost",
+        "count": 10
+      },
+      {
+        "term": "risk",
+        "count": 10
+      },
+      {
+        "term": "charge level",
+        "count": 10
+      },
+      {
+        "term": "front fascia",
+        "count": 10
+      }
+    ]
+  }
+}

@@ -10,11 +10,14 @@ authors = [
     { name = "Jie Wu", email = "jacky012@ustc.edu.cn" },
     { name = "Ligang Zhou", email = "shuiqiaozlg@126.com" },
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "numpy",
     "scipy",
     "scikit-learn",
+    "matplotlib==3.11.2",
+    "wordcloud==1.9.6",
+    "jieba==0.42.1",
 ]
 
 [project.urls]

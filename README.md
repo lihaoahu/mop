@@ -39,7 +39,9 @@ cd mop
 uv sync                      # or: pip install -e .
 ```
 
-Python 3.10 or newer; numpy, scipy and scikit-learn are the only runtime dependencies.
+Python 3.11 or newer; numpy, scipy and scikit-learn drive the estimation, and
+matplotlib, wordcloud and jieba (pinned in `uv.lock`) drive the figure stages
+in `experiments/figures/`.
 
 ## Reproduce
 
@@ -48,6 +50,9 @@ python experiments/run_all.py --list         # the stages
 python experiments/run_all.py                # all of them, about 30 minutes
 python experiments/run_all.py --only fits    # one stage
 python experiments/run_all.py --quick        # smoke test, numbers differ
+python experiments/figures/separability.py   # Figure 1
+python experiments/figures/composition.py    # Figure 3
+python experiments/figures/wordclouds.py     # supplement Figure S1
 ```
 
 Each stage writes one JSON under `experiments/results/`. Those files are what the paper

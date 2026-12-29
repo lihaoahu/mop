@@ -40,9 +40,12 @@ Online supplement.
 | the design result and its proof | `validation/design.py` | `results/design.json` |
 | dispersion recovery ratio | `validation/dispersion.py` | `results/dispersion.json` |
 
-Figures 3 and 4 (word clouds and state composition) are typeset in the paper's
-source tree from the corpus quotations and `results/responsibility.json`; they
-are not computed by a stage here. Figure 2 is a hand-drawn pipeline diagram.
+Figure 1, Figure 3 and the supplement's Figure S1 are minted by
+`figures/separability.py`, `figures/composition.py` and `figures/wordclouds.py`
+(the latter with `figures/lexicon.py` for the citation segmentation) from
+`results/separability.json`, `results/responsibility.json` and the corpus
+quotations; they write PDFs to `figures/out/`. Figure 2 is a pipeline flowchart
+drawn in PowerPoint and is excluded from the reproducibility workflow.
 
 ## Layout
 
@@ -53,6 +56,8 @@ common/       paths, parameters, the reference EM, the P=1 model, metrics,
 validation/   Section 3.1: recovery, separability, dispersion, binomial, design
 case_study/   Section 3.2: corpus, estimator, selection, tables, bootstrap,
               holdout, responsibility, diagnostics
+figures/      Figure 1, Figure 3 and supplement Figure S1, minted from the
+              JSON artifacts and the corpus quotations into figures/out/
 results/      one JSON per stage, and the numbers the paper reports
 ```
 
