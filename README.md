@@ -1,7 +1,6 @@
 # Mixture of Preferences
 
-Code for *A Bayesian mixture of preferences for separating intrinsic variability from
-structural inconsistency*.
+Code for *Separating intrinsic variability from structural inconsistency: a Bayesian mixture of preferences for pairwise judgments*.
 
 <https://github.com/lihaoahu/mop>
 
